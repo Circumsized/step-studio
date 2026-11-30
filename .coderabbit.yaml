@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# step-studio 仓库级配置：继承组织级中央配置，只覆盖本仓库特有的部分
+inheritance: true
+reviews:
+  profile: "assertive"
+  path_filters:
+    - "!target/**"
+    - "!apps/renderer/dist/**"
+  path_instructions:
+    - path: "crates/studio-bridge/**"
+      instructions: "与 omp-studio 的 bridge 保持字节级兼容，任何改动必须说明兼容性影响。"
+    - path: "crates/**"
+      instructions: "Rust 代码：检查 unsafe 用法、错误处理是否完整；依赖变更须说明理由，deny.toml 禁止 copyleft 许可证。"
+    - path: "apps/desktop-tauri/**"
+      instructions: "检查 IPC 边界：前端传入的参数必须在 Rust 侧校验，敏感操作需要确认。"
+    - path: ".github/workflows/**"
+      instructions: "工作流 YAML 必须有效（本仓库曾因 release.yml 无效 YAML 产生死 run），改动后提醒作者检查 YAML 语法。"
+    - path: "Cargo.toml"
+      instructions: "依赖变更须在 PR 描述中说明理由。"
+    - path: "package.json"
+      instructions: "依赖变更须在 PR 描述中说明理由。"
